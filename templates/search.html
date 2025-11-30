@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ 'Vulnerable search' if mode == 'vulnerable' else 'Safe search (parameterized)' }}</h1>
+
+<div class="card">
+  <form method="post">
+    <p>
+      <label>Search by username:<br>
+        <input type="text" name="term" value="{{ term or '' }}">
+      </label>
+    </p>
+    <p><input type="submit" value="Search"></p>
+  </form>
+
+  {% if mode == 'vulnerable' %}
+    <p class="hint">
+      Нормальний пошук: введи <code>admin</code> або <code>a</code>.<br><br>
+      Приклад UNION-інʼєкції для витоку секретів з <code>secrets</code> + email з <code>profiles</code>:<br>
+      <code>' UNION SELECT s.id, p.email, s.secret_note FROM secrets s JOIN profiles p ON p.user_id = s.user_id -- </code>
+    </p>
+  {% else %}
+    <p class="hint">
+      Це <strong>безпечний</strong> пошук. Значення, яке ти вводиш, підставляється в <code>LIKE %s</code> як параметр.<br>
+      Навіть якщо додати <code>UNION SELECT ...</code>, це буде просто частина рядка для пошуку.
+    </p>
+  {% endif %}
+</div>
+
+{% if injected_query %}
+  <h2>SQL-запит у коді:</h2>
+  <pre>{{ injected_query }}</pre>
+  {% if mode == 'secure' %}
+    <p class="hint">
+      Тут також використовуються параметри, а не конкатенація рядків.
+    </p>
+  {% else %}
+    <p class="danger">
+      У цьому варіанті введені дані напряму зʼєднуються з SQL — тому можливий UNION та інші інʼєкції.
+    </p>
+  {% endif %}
+{% endif %}
+
+{% if error %}
+  <p class="danger">Помилка: {{ error }}</p>
+{% endif %}
+
+{% if result %}
+  <h2>Результат:</h2>
+  <table>
+    <tr><th>col1</th><th>col2</th><th>col3</th></tr>
+    {% for r in result %}
+      <tr>
+        <td>{{ r[0] }}</td>
+        <td>{{ r[1] }}</td>
+        <td>{{ r[2] }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+{% endblock %}

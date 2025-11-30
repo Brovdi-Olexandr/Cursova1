@@ -1,0 +1,84 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f7f7f7;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+.menu {
+    margin-bottom: 10px;
+}
+
+.menu a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #0066cc;
+}
+
+.menu a:hover {
+    text-decoration: underline;
+}
+
+.card {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+.hint {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.danger {
+    color: darkred;
+    font-weight: bold;
+}
+
+.mode-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    margin-left: 10px;
+}
+
+.mode-vulnerable {
+    background-color: #ffe0e0;
+    color: #a10000;
+}
+
+.mode-secure {
+    background-color: #e0ffe0;
+    color: #006600;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+}
+
+th {
+    background: #eee;
+}
+
+input[type="text"],
+input[type="password"] {
+    padding: 5px;
+    width: 260px;
+}
+
+input[type="submit"] {
+    padding: 6px 12px;
+    cursor: pointer;
+}

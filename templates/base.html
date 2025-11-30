@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title or 'SQL Injection Demo' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="menu">
+  <a href="{{ url_for('index') }}">Home</a>
+  <a href="{{ url_for('login') }}">Login</a>
+  <a href="{{ url_for('search') }}">Search</a>
+
+  {% if mode %}
+    <span class="mode-badge mode-{% if mode == 'vulnerable' %}vulnerable{% else %}secure{% endif %}">
+      {{ 'Vulnerable' if mode == 'vulnerable' else 'Secure' }} mode
+    </span>
+  {% endif %}
+</div>
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

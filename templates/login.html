@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ 'Vulnerable login' if mode == 'vulnerable' else 'Safe login (parameterized)' }}</h1>
+
+<div class="card">
+  <form method="post">
+    <p>
+      <label>Username:<br>
+        <input type="text" name="username">
+      </label>
+    </p>
+    <p>
+      <label>Password:<br>
+        <input type="password" name="password">
+      </label>
+    </p>
+    <p><input type="submit" value="Log in"></p>
+  </form>
+
+  {% if mode == 'vulnerable' %}
+    <p class="hint">
+      Це <span class="danger">вразлива</span> форма логіну.<br>
+      Приклад інʼєкції для обходу авторизації:<br>
+      Username: <code>' OR '1'='1</code><br>
+      Password: будь-що.
+    </p>
+  {% else %}
+    <p class="hint">
+      Це <strong>безпечна</strong> форма логіну з параметризованим SQL-запитом.<br>
+      Навіть якщо ввести <code>' OR '1'='1</code>, це буде просто значенням параметра, а не кодом.
+    </p>
+  {% endif %}
+</div>
+
+{% if injected_query %}
+  <h2>SQL-запит у коді:</h2>
+  <pre>{{ injected_query }}</pre>
+
+  {% if mode == 'secure' %}
+    <p class="hint">
+      Зверни увагу: тут використовуються плейсхолдери <code>%s</code>, а дані передаються окремим кортежем параметрів.
+    </p>
+  {% else %}
+    <p class="danger">
+      Тут дані користувача напряму підставляються в рядок запиту — класична SQL Injection уразливість.
+    </p>
+  {% endif %}
+{% endif %}
+
+{% if error %}
+  <p class="danger">Повідомлення: {{ error }}</p>
+{% endif %}
+
+{% if result %}
+  <h2>Результат:</h2>
+  <table>
+    <tr><th>id</th><th>username</th><th>role</th></tr>
+    {% for r in result %}
+      <tr>
+        <td>{{ r[0] }}</td>
+        <td>{{ r[1] }}</td>
+        <td>{{ r[2] }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+{% endblock %}
