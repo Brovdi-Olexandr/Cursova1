@@ -72,7 +72,7 @@ def search():
     term = ""
 
     injected_query = (
-        "SELECT u.id, u.username, u.password "
+        "SELECT u.id, u.username "
         "FROM users u "
         "WHERE u.username LIKE %s"
     )
